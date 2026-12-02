@@ -1,9 +1,9 @@
-Beating last year's total stopped being news once it happened in summer.
+Last year's record is no longer a ceiling, it is a midpoint.
 
-October 2026 closed at 17,060 published CVEs against 4,273 in October 2025, +299.3%.
+December 2026 is at 678 published CVEs through December 2, with the month still running.
 
-That puts 2026 at 89,859 CVEs year to date, +126.7% year over year, and 296 CVEs published a day so far this year. Some of that is who is publishing rather than what is breaking: the five busiest assigners supplied 7,638 of October's CVEs, 44.8%, and October 13 alone carried 2,303, 1,407 of those from Microsoft. 2026 has now published more CVEs than the whole of 2025 (48,151), and is 41,708 ahead with two months left to count.
+That puts 2026 at 107,744 CVEs year to date, +150.7% year over year, and 321 CVEs published a day so far this year. The five busiest assigners supplied 370 of December's CVEs, 54.6%. December 1 alone carried 638. 2026 has now published more CVEs than the whole of 2025 (48,150), and is 59,594 ahead before the year is out.
 
-What breaks first when a record year becomes an average one?
+Are you planning next year against this year's numbers, or last year's?
 
 Source: NVD, excluding rejected CVEs
