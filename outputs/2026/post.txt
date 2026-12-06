@@ -1,9 +1,9 @@
-Last year's record is no longer a ceiling, it is a midpoint.
+The annual CVE record now falls before most teams finish a roadmap.
 
-December 2026 is at 678 published CVEs through December 2, with the month still running.
+November 2026 closed at 17,225 published CVEs against 3,020 in November 2025, +470.4%.
 
-That puts 2026 at 107,744 CVEs year to date, +150.7% year over year, and 321 CVEs published a day so far this year. The five busiest assigners supplied 370 of December's CVEs, 54.6%. December 1 alone carried 638. 2026 has now published more CVEs than the whole of 2025 (48,150), and is 59,594 ahead before the year is out.
+That puts 2026 at 107,061 CVEs year to date, +151.0% year over year, and 321 CVEs published a day so far this year. The five busiest assigners supplied 7,725 of November's CVEs, 44.8%, down from 53.0% in November 2025. Those five added 6,982 of the 14,205 extra CVEs, and 236 of the 253 assigners active in November published more than a year earlier. November 10, Patch Tuesday, carried 2,114 on its own, 1,094 of those from Microsoft. 2026 has now published more CVEs than the whole of 2025 (48,150), and is 58,911 ahead with one month left to count.
 
-Are you planning next year against this year's numbers, or last year's?
+How far ahead can you plan when the baseline moves every year?
 
 Source: NVD, excluding rejected CVEs

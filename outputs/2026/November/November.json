@@ -1,0 +1,138 @@
+{
+  "generated_at": "2026-12-06T19:44:27.472259",
+  "data": {
+    "Summary": {
+      "Month": "November",
+      "Year": 2026,
+      "Total CVEs": 17225
+    },
+    "cvss": {
+      "scored_cves_v3": 13941,
+      "scored_v4_only": 1791,
+      "unscored_cves": 1493,
+      "mean": 6.74,
+      "median": 7.0,
+      "std_dev": 1.71,
+      "min": 0.0,
+      "max": 10.0,
+      "percentile_25": 5.4,
+      "percentile_75": 7.8,
+      "severity_counts": {
+        "None": 1,
+        "Low": 789,
+        "Medium": 6174,
+        "High": 5819,
+        "Critical": 1158
+      },
+      "scored_share_percent": 91.3
+    },
+    "cna": {
+      "top_cnas": {
+        "disclosure@vulncheck.com": 2845,
+        "416baaa9-dc9f-4396-8d5f-8c081fb06d67": 1848,
+        "secure@microsoft.com": 1115,
+        "security-advisories@github.com": 1098,
+        "audit@patchstack.com": 819,
+        "cna@vuldb.com": 812,
+        "security@wordfence.com": 593,
+        "secalert_us@oracle.com": 578,
+        "chrome-cve-admin@google.com": 508,
+        "contact@wpscan.com": 411
+      },
+      "total_unique_cnas": 253
+    },
+    "cwe": {
+      "top_cwes": {
+        "CWE-79": 1626,
+        "CWE-862": 1064,
+        "CWE-416": 645,
+        "CWE-863": 620,
+        "CWE-284": 523,
+        "CWE-639": 500,
+        "CWE-22": 490,
+        "CWE-200": 441,
+        "CWE-122": 440,
+        "CWE-89": 439
+      },
+      "total_unique_cwes": 437,
+      "total_assignments": 17273,
+      "cves_with_a_cwe": 15336,
+      "counts_all_weaknesses": true,
+      "records_tagged_no_info": 4,
+      "cves_without_a_cwe": 1889
+    },
+    "daily": {
+      "days_with_cves": 30,
+      "calendar_days_covered": 30,
+      "avg_cves_per_day": 574.2,
+      "busiest_day": "2026-11-10",
+      "busiest_day_count": 2114,
+      "quietest_day": "2026-11-14",
+      "quietest_day_count": 64,
+      "busiest_day_top_source": "secure@microsoft.com",
+      "busiest_day_top_source_count": 1094
+    },
+    "monthly_trend": {
+      "monthly_counts": {
+        "2026-01": 4302,
+        "2026-02": 4616,
+        "2026-03": 6233,
+        "2026-04": 5809,
+        "2026-05": 6936,
+        "2026-06": 7942,
+        "2026-07": 9770,
+        "2026-08": 12255,
+        "2026-09": 14925,
+        "2026-10": 17048,
+        "2026-11": 17225
+      },
+      "avg_monthly": 9732.8,
+      "busiest_month": "2026-11",
+      "busiest_month_count": 17225,
+      "latest_month": "2026-11",
+      "latest_month_count": 17225,
+      "prior_month_count": 17048,
+      "month_over_month_percent": 1.0
+    },
+    "growth": {
+      "period": "Monthly",
+      "months_included": 11,
+      "changes_averaged": 10,
+      "avg_growth_percent": 15.5,
+      "fastest_growth_period": "2026-03",
+      "fastest_growth_percent": 35.0,
+      "slowest_growth_period": "2026-04",
+      "slowest_growth_percent": -6.8
+    },
+    "kev": {
+      "kev_additions": 44,
+      "kev_ransomware": 1,
+      "kev_older_ids": 6,
+      "kev_published": 31,
+      "kev_prior_month": 36,
+      "kev_ytd": 326,
+      "kev_prior_ytd": 225,
+      "kev_total": 1810,
+      "kev_top_vendors": {
+        "Mitel": 5,
+        "Danfoss": 3,
+        "Apache": 2,
+        "Barracuda Networks": 2,
+        "Cisco": 2
+      },
+      "kev_monthly_counts": {
+        "2026-01": 17,
+        "2026-02": 28,
+        "2026-03": 26,
+        "2026-04": 31,
+        "2026-05": 21,
+        "2026-06": 23,
+        "2026-07": 26,
+        "2026-08": 31,
+        "2026-09": 43,
+        "2026-10": 36,
+        "2026-11": 44
+      }
+    }
+  }
+}

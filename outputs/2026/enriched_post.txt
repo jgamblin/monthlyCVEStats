@@ -1,19 +1,19 @@
-Last year's record is no longer a ceiling, it is a midpoint.
+The annual CVE record now falls before most teams finish a roadmap.
 
-December is at 678 published CVEs through December 2, which puts 2026 at 107,744 year to date (+150.7% year over year) and 321 CVEs published a day so far this year.
+November closed at 17,225 published CVEs, +470.4% against November 2025, which puts 2026 at 107,061 year to date (+151.0% year over year) and 321 CVEs published a day so far this year.
 
-The five busiest assigners supplied 370 of December's CVEs, 54.6%. December 1 alone carried 638.
+The five busiest assigners supplied 7,725 of November's CVEs, 44.8%, down from 53.0% in November 2025. Those five added 6,982 of the 14,205 extra CVEs, and 236 of the 253 assigners active in November published more than a year earlier. November 10, Patch Tuesday, carried 2,114 on its own, 1,094 of those from Microsoft.
 
-Median CVSS v3.x was 6.3 with the 75th percentile at 7.5, across the 533 of 678 CVEs carrying a v3.x score. Another 130 carry only a v4.0 score and 15 carry none.
+Median CVSS v3.x was 7.0 with the 75th percentile at 7.8, across the 13,941 of 17,225 CVEs carrying a v3.x score. Another 1,791 carry only a v4.0 score and 1,493 carry none.
 
-Most frequently assigned weaknesses, 760 assignments across 649 CVEs since a CVE can carry more than one:
-  Missing Authorization (CWE-862): 50
-  XSS (CWE-79): 41
-  Incorrect Authorization (CWE-863): 29
-  SQL Injection (CWE-89): 27
-  CWE-693: 24
+Most frequently assigned weaknesses, 17,273 assignments across 15,336 CVEs since a CVE can carry more than one:
+  XSS (CWE-79): 1,626
+  Missing Authorization (CWE-862): 1,064
+  Use After Free (CWE-416): 645
+  Incorrect Authorization (CWE-863): 620
+  Improper Access Control (CWE-284): 523
 
-Are you planning next year against this year's numbers, or last year's?
+How far ahead can you plan when the baseline moves every year?
 
 Source: NVD, excluding rejected CVEs
 
