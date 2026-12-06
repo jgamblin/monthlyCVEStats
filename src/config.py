@@ -20,6 +20,15 @@ class Config:
     NVD_SOURCE_URL = os.getenv(
         "NVD_SOURCE_URL", "https://nvd.handsonhacking.org/nvd.jsonl"
     )
+    # CISA Known Exploited Vulnerabilities. The second URL is CISA's own mirror,
+    # for when cisa.gov turns away a CI runner.
+    KEV_DATA_FILE = DATA_DIR / "kev.json"
+    KEV_SOURCE_URLS = (
+        "https://www.cisa.gov/sites/default/files/feeds/"
+        "known_exploited_vulnerabilities.json",
+        "https://raw.githubusercontent.com/cisagov/kev-data/develop/"
+        "known_exploited_vulnerabilities.json",
+    )
     DOWNLOAD_CHUNK_SIZE = 1024 * 1024  # 1 MB chunks
 
     # Analysis

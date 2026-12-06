@@ -143,6 +143,7 @@ legacy_notebooks/
 
 # NVD data cache
 data/nvd.jsonl
+data/kev.json
 data/cache/
 
 # Environment

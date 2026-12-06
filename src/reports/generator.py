@@ -18,6 +18,7 @@ SECTION_TITLES = {
     "daily": "Daily Publication",
     "monthly_trend": "Monthly Trend",
     "growth": "Growth Rate",
+    "kev": "CISA Known Exploited Vulnerabilities",
 }
 
 # Nested tables: key -> (heading, name column header, value column header, ranked)
@@ -27,6 +28,8 @@ NESTED_TABLES = {
     "severity_counts": ("Severity distribution", "Severity", "CVEs", False),
     "monthly_counts": ("CVEs by month", "Month", "CVEs", False),
     "yearly_counts": ("CVEs by year", "Year", "CVEs", False),
+    "kev_top_vendors": ("Vendors with the most KEV additions", "Vendor", "CVEs", True),
+    "kev_monthly_counts": ("KEV additions by month", "Month", "CVEs", False),
 }
 
 # How acronym tokens are cased when a snake_case key becomes a label. Plurals are
@@ -38,6 +41,14 @@ _LABEL_OVERRIDES = {
     "scored_share_percent": "Scored share, any version (%)",
     "records_tagged_no_info": "Records tagged NVD-CWE-noinfo or NVD-CWE-Other",
     "cves_without_a_cwe": "CVEs with no CWE assigned",
+    "kev_additions": "Added to KEV",
+    "kev_ransomware": "Added, with known ransomware use",
+    "kev_older_ids": "Added, with a CVE ID from an earlier year",
+    "kev_published": "Published this period and already in KEV",
+    "kev_prior_month": "Added in the prior month",
+    "kev_ytd": "Added, year to date",
+    "kev_prior_ytd": "Added, same dates a year earlier",
+    "kev_total": "Total in KEV at period end",
 }
 
 # Methodology flags the analyzers record for the JSON. They are not figures,

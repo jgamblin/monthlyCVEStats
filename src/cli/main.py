@@ -17,7 +17,9 @@ from src.utils.logging import setup_logging
 from src.utils.timezone_check import verify_central_time
 from src.utils.readme_updater import update_readme
 from src.data.downloader import NVDDownloader
+from src.data.kev import download_kev, load_kev
 from src.data.processor import DataProcessor
+from src.analysis.kev import KEVAnalyzer
 from src.analysis.statistics import StatisticsAnalyzer
 from src.analysis.trends import TrendAnalyzer
 from src.analysis.ytd_growth import YTDAnalyzer
@@ -38,9 +40,14 @@ def download_data(
         True, "--resume/--no-resume", help="Resume interrupted downloads"
     ),
 ) -> None:
-    """Download the latest NVD data."""
-    logger.info("Starting NVD data download...")
+    """Download the latest NVD data and CISA KEV catalog."""
     Config.ensure_directories()
+
+    # First, because the NVD download exits the process if it fails.
+    if not download_kev(Config.KEV_DATA_FILE, Config.KEV_SOURCE_URLS):
+        logger.warning("No KEV catalog: reports will omit the KEV section")
+
+    logger.info("Starting NVD data download...")
 
     downloader = NVDDownloader(
         output_file=Config.NVD_DATA_FILE,
@@ -118,6 +125,9 @@ def run_analysis(year: int, month: Optional[int] = None) -> bool:
         partial_period = f"{year}-{month:02d}"
         partial_days = now.day
 
+    kev, kev_version = load_kev(Config.KEV_DATA_FILE)
+    kev_results = KEVAnalyzer().analyze(kev, df, year, month)
+
     analysis_results = {
         "cvss": stats_analyzer.analyze_cvss_distribution(df),
         "cna": stats_analyzer.analyze_by_cna(df),
@@ -127,6 +137,7 @@ def run_analysis(year: int, month: Optional[int] = None) -> bool:
             df_ytd, partial_period=partial_period, partial_days=partial_days
         ),
         "growth": trend_analyzer.growth_rate(df_ytd, partial_period=partial_period),
+        "kev": kev_results,
     }
 
     logger.info(f"✓ Analysis complete: {len(df)} CVEs processed")
@@ -134,6 +145,8 @@ def run_analysis(year: int, month: Optional[int] = None) -> bool:
     # A manual run can land inside the month it is reporting on. Say so on the
     # page rather than presenting a part-month total as the month's figure.
     source_note = "NVD, excluding rejected CVEs"
+    if kev_results:
+        source_note += f"; CISA KEV catalog {kev_version}"
     now = datetime.now()
     if month is not None and (year, month) == (now.year, now.month):
         month_name = datetime(year, month, 1).strftime("%B")
