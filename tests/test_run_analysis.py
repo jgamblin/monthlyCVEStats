@@ -50,6 +50,7 @@ def isolated_outputs(tmp_path, monkeypatch, year_frame):
 
     monkeypatch.setattr(cli, "DataProcessor", FakeProcessor)
     monkeypatch.setattr(Config, "OUTPUT_DIR", tmp_path)
+    monkeypatch.setattr(Config, "KEV_DATA_FILE", tmp_path / "kev.json")
     return tmp_path
 
 
@@ -108,6 +109,7 @@ def test_generate_reports_matches_run_monthly(isolated_outputs):
         "daily",
         "monthly_trend",
         "growth",
+        "kev",
     }
     assert via_command["cna"]["top_cnas"]
 
@@ -125,3 +127,31 @@ def test_annual_report_has_no_month(isolated_outputs):
 def test_run_analysis_reports_no_data(isolated_outputs):
     """A month with no CVEs returns False rather than writing an empty report."""
     assert cli.run_analysis(2026, 11) is False
+
+
+def test_report_includes_kev_when_the_catalog_is_present(isolated_outputs):
+    entry = {
+        "cveID": "CVE-2026-0600",  # published in June by the fixture
+        "dateAdded": "2026-06-15",
+        "vendorProject": "Acme",
+        "knownRansomwareCampaignUse": "Known",
+    }
+    Config.KEV_DATA_FILE.write_text(
+        json.dumps({"catalogVersion": "2026.06.30", "vulnerabilities": [entry]})
+    )
+    cli.run_analysis(2026, 6)
+
+    kev = read_report(isolated_outputs, 2026, "June")["kev"]
+    assert kev["kev_additions"] == 1
+    assert kev["kev_published"] == 1
+    markdown = (isolated_outputs / "2026" / "June" / "June.md").read_text()
+    assert "## CISA Known Exploited Vulnerabilities" in markdown
+    assert "| Added to KEV | 1 |" in markdown
+    assert "CISA KEV catalog 2026.06.30" in markdown
+
+
+def test_report_survives_without_kev(isolated_outputs):
+    """KEV is an extra: no catalog drops the section and its source credit."""
+    assert cli.run_analysis(2026, 6) is True
+    markdown = (isolated_outputs / "2026" / "June" / "June.md").read_text()
+    assert "KEV" not in markdown

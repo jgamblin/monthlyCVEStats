@@ -50,8 +50,10 @@ data, `check-timezone` to confirm the scheduled run's timezone.
 |------|------|
 | `src/config.py` | Paths, NVD source URL, which month to report on, CI detection |
 | `src/data/downloader.py` | Downloads the NVD feed, resumable, with retries |
+| `src/data/kev.py` | Downloads and loads the CISA KEV catalog |
 | `src/data/processor.py` | Flattens nested CVE JSON into a DataFrame, filters by date |
 | `src/analysis/statistics.py` | CVSS distribution, CNA rankings, CWE counts, daily spread |
+| `src/analysis/kev.py` | Monthly and year-to-date additions to CISA KEV |
 | `src/analysis/trends.py` | Month-over-month and year-over-year movement |
 | `src/analysis/ytd_growth.py` | Year-to-date totals and the social post copy |
 | `src/reports/generator.py` | Writes the Markdown, JSON, and CSV reports |
@@ -69,7 +71,9 @@ data, `check-timezone` to confirm the scheduled run's timezone.
 `monthly-update.yml` runs on the 1st at 10:00 UTC, which is 5:00 AM Central in
 summer and 4:00 AM in winter, and does the following:
 
-1. `download-data` refreshes `data/nvd.jsonl` from the NVD mirror.
+1. `download-data` refreshes `data/nvd.jsonl` from the NVD mirror, and
+   `data/kev.json` from CISA. If CISA is unreachable, the report goes out
+   without its KEV section.
 2. `run-monthly` writes `outputs/YYYY/Month/Month.{md,json}` for the completed
    month, with the trend sections computed across the full year to date.
 3. `generate-ytd-report` renders the charts and writes `post.txt`,
@@ -98,7 +102,8 @@ outputs/2026/
 ```
 
 Each report covers CVSS scores and severity bands, the most active CNAs, the most
-common weakness types, the daily publication spread, and the year-to-date trend.
+common weakness types, the daily publication spread, the year-to-date trend, and
+additions to CISA's Known Exploited Vulnerabilities catalog.
 
 The year-to-date analysis also compares against prior *complete* years, not just
 the same point last year, so the post copy can call the moment the current year

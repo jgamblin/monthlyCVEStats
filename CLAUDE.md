@@ -52,8 +52,10 @@ mypy src/ --ignore-missing-imports
 
 - **`src/config.py`** — Centralized config: paths, NVD source URL, date selection, CI detection
 - **`src/data/downloader.py`** — Downloads ~1.3 GB NVD JSON with resume capability and retry logic
+- **`src/data/kev.py`** — Downloads and loads the CISA KEV catalog; never fails a run
 - **`src/data/processor.py`** — Flattens nested CVE JSON into Pandas DataFrames, filters by date, extracts CVSS/CWE/CNA fields
 - **`src/analysis/statistics.py`** — CVSS distribution and severity bands, CNA rankings, CWE analysis, daily spread
+- **`src/analysis/kev.py`** — Monthly and year-to-date additions to CISA KEV
 - **`src/analysis/trends.py`** — Month-over-month and year-over-year growth rates
 - **`src/analysis/ytd_growth.py`** — Year-to-date cumulative analysis, prior-full-year milestone, all-time totals, generates social post copy
 - **`src/reports/generator.py`** — Outputs Markdown, JSON, CSV reports
