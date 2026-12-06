@@ -82,6 +82,10 @@ summer and 4:00 AM in winter, and does the following:
 5. The run commits `outputs/` and `README.md`, then cuts a GitHub release using
    `post.txt` as the body.
 
+To publish a month again or late, run the workflow by hand with `report_month`
+set, for example `2026-11`. Without it, a manual run covers the current month so
+far and does not cut a release.
+
 If any step fails the workflow opens an issue instead of failing quietly.
 
 ## Output

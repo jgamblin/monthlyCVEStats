@@ -16,6 +16,8 @@ from pathlib import Path
 from typing import Any, Optional
 import json
 
+from src.config import Config
+
 # Prior full years shown alongside the current year to date.
 PRIOR_YEARS_SHOWN = 5
 
@@ -158,7 +160,7 @@ class YTDAnalyzer:
             data_file: Path to NVD JSON data file
         """
         self.data_file = data_file
-        self.current_year = datetime.now().year
+        self.current_year = self._data_through().year
         self._scan_cache: Optional[dict] = None
         # Set by the CLI once the output directory is known. Records which copy
         # variant each situation last used, so a repeat situation next month
@@ -168,6 +170,16 @@ class YTDAnalyzer:
         # the same claim and close on the same question, so the choice is made
         # once per analyzer and reused rather than rotating between the two.
         self._copy_choice: Optional[tuple[str, str]] = None
+
+    @staticmethod
+    def _data_through() -> datetime:
+        """The last day the report covers.
+
+        On the 1st that is yesterday, the end of the completed month. On
+        January 1 it is in the previous year.
+        """
+        now = Config.report_now(datetime.now())
+        return now - timedelta(days=1) if now.day == 1 else now
 
     def _scan(self) -> dict:
         """One cached pass over the feed.
@@ -259,7 +271,7 @@ class YTDAnalyzer:
         # figure compares a part-month against the prior year's whole month and
         # understates growth: through 2026-07-27 the 2025 baseline picked up an
         # extra four days, 27,426 instead of 26,928, turning +62.9% into +59.9%.
-        now = datetime.now()
+        now = Config.report_now(datetime.now())
         through = None if now.day == 1 else (now.month, now.day)
 
         current_ytd = self._load_year_data(self.current_year)
@@ -356,12 +368,7 @@ class YTDAnalyzer:
                 cumulative[day] = total
             return cumulative
 
-        today = datetime.now()
-        if today.day == 1:
-            # Reporting on the completed previous month.
-            current_max = (today - today.replace(month=1, day=1)).days
-        else:
-            current_max = today.timetuple().tm_yday
+        current_max = self._data_through().timetuple().tm_yday
 
         return (
             to_cumulative(current_daily, current_max),
@@ -407,12 +414,8 @@ class YTDAnalyzer:
             Dictionary with calculated statistics
         """
         # Get current YTD (up to the most recently completed month)
-        today = datetime.now()
-        if today.day == 1:
-            # On the 1st we're reporting on the previous month
-            current_month = 12 if today.month == 1 else today.month - 1
-        else:
-            current_month = today.month
+        data_through = self._data_through()
+        current_month = data_through.month
 
         current_ytd_total = current_cumulative.get(current_month, 0)
         previous_ytd_total = previous_cumulative.get(current_month, 0)
@@ -435,11 +438,7 @@ class YTDAnalyzer:
             month_percent = (month_growth / previous_month_count) * 100
 
         # Daily average (days elapsed through the reporting period)
-        if today.day == 1:
-            # On the 1st, count days through end of previous month
-            day_of_year = (today - today.replace(month=1, day=1)).days
-        else:
-            day_of_year = today.timetuple().tm_yday
+        day_of_year = data_through.timetuple().tm_yday
         avg_per_day = current_ytd_total / day_of_year if day_of_year > 0 else 0
 
         stats = {
@@ -501,7 +500,7 @@ class YTDAnalyzer:
         for year, days in scan["by_day"].items():
             if year < self.current_year:
                 all_time += sum(days.values())
-            else:
+            elif year == self.current_year:
                 all_time += sum(
                     n
                     for (month, day), n in days.items()
