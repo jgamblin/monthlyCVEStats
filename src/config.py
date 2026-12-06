@@ -52,18 +52,47 @@ class Config:
     CACHE_EXPIRY_DAYS = 1  # Refresh cache daily
 
     @classmethod
+    def report_now(cls, now: datetime) -> datetime:
+        """The date to report as of: ``now``, unless REPORT_MONTH overrides it.
+
+        Everything that picks a period treats the 1st as "report on the month
+        that just ended". GitHub can start a scheduled run a day late, and then
+        that rule picks the wrong month, so the workflow names the month in
+        REPORT_MONTH (YYYY-MM) and the run behaves as if it were the 1st of the
+        following one.
+
+        Args:
+            now: The actual current time
+
+        Returns:
+            The time to select the reporting period by
+
+        Raises:
+            ValueError: If REPORT_MONTH is malformed or has not finished
+        """
+        report_month = os.getenv("REPORT_MONTH")
+        if not report_month:
+            return now
+        month = datetime.strptime(report_month, "%Y-%m")
+        as_of = datetime(month.year + month.month // 12, month.month % 12 + 1, 1)
+        if as_of > now:
+            raise ValueError(f"REPORT_MONTH {report_month} has not finished")
+        return as_of
+
+    @classmethod
     def get_current_month_info(cls) -> tuple[int, int]:
         """Get the year and month to analyze.
 
         The workflow runs on the 1st of each month to report on the
         previous month.  On the 1st we therefore return (prev_year,
         prev_month); on any other day we return the current month
-        (useful for manual / mid-month runs).
+        (useful for manual / mid-month runs).  REPORT_MONTH overrides
+        both; see report_now.
 
         Returns:
             Tuple of (year, month)
         """
-        now = datetime.now()
+        now = cls.report_now(datetime.now())
         if now.day == 1:
             # Roll back to previous month
             if now.month == 1:

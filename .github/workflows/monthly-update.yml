@@ -7,6 +7,11 @@ on:
 
   # Allow manual trigger if needed
   workflow_dispatch:
+    inputs:
+      report_month:
+        description: "Completed month to report on (YYYY-MM). Blank reports on the current month so far, without a release."
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -43,6 +48,25 @@ jobs:
       - name: Verify Central Time execution
         run: python -m src.utils.timezone_check
 
+      # GitHub can start a scheduled run late. The one for 2026-12-01 started on
+      # the 2nd, and published two days of December instead of November. Name the
+      # month here rather than inferring it from the day the run happens to start.
+      - name: Choose report month
+        env:
+          EVENT: ${{ github.event_name }}
+          INPUT_MONTH: ${{ inputs.report_month }}
+        run: |
+          if [ "$EVENT" = "schedule" ]; then
+            month="$(date -u -d "$(date -u +%Y-%m-01) -1 day" +%Y-%m)"
+          else
+            month="$INPUT_MONTH"
+          fi
+          if [ -n "$month" ] && ! [[ "$month" =~ ^[0-9]{4}-(0[1-9]|1[0-2])$ ]]; then
+            echo "report_month must be YYYY-MM" >&2
+            exit 1
+          fi
+          echo "REPORT_MONTH=$month" >> "$GITHUB_ENV"
+
       - name: Get report month info
         id: date
         run: |
@@ -50,6 +74,7 @@ jobs:
           echo "year=$(python -c "from src.config import Config; y,m = Config.get_current_month_info(); print(y)")" >> $GITHUB_OUTPUT
           echo "month=$(python -c "from src.config import Config; y,m = Config.get_current_month_info(); print(m)")" >> $GITHUB_OUTPUT
           echo "month_name=$(python -c "from src.config import Config; from datetime import datetime; y,m = Config.get_current_month_info(); print(datetime(y,m,1).strftime('%B'))")" >> $GITHUB_OUTPUT
+          echo "complete=$(python -c "from src.config import Config; from datetime import datetime; n = datetime.now(); print(str(Config.get_current_month_info() != (n.year, n.month)).lower())")" >> $GITHUB_OUTPUT
 
       - name: Configure Git
         run: |
@@ -81,8 +106,10 @@ jobs:
             git push
           fi
 
+      # Never for a month still in progress: the real release would then be
+      # skipped by skipIfReleaseExists.
       - name: Create GitHub Release
-        if: success()
+        if: success() && steps.date.outputs.complete == 'true'
         uses: ncipollo/release-action@v1
         with:
           tag: cve-update-${{ steps.date.outputs.month_name }}-${{ steps.date.outputs.year }}

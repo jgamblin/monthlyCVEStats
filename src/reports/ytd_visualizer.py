@@ -20,6 +20,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
+from src.config import Config  # noqa: E402
 from src.reports import style  # noqa: E402
 
 logger = logging.getLogger(__name__)
@@ -72,7 +73,7 @@ class YTDVisualizer:
         must not label the chart with the month's final day or rank a part-month
         against whole ones.
         """
-        today = datetime.now()
+        today = Config.report_now(datetime.now())
         if today.day == 1:
             year = today.year if today.month > 1 else today.year - 1
             return year, calendar.monthrange(year, through_month)[1], True
