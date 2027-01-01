@@ -1,114 +1,140 @@
 {
-  "generated_at": "2026-12-02T07:37:40.944331",
+  "generated_at": "2027-01-01T17:59:36.044911",
   "data": {
     "Summary": {
       "Month": "December",
       "Year": 2026,
-      "Total CVEs": 678
+      "Total CVEs": 21480
     },
     "cvss": {
-      "scored_cves_v3": 533,
-      "scored_v4_only": 130,
-      "unscored_cves": 15,
-      "mean": 6.22,
-      "median": 6.3,
-      "std_dev": 1.81,
-      "min": 2.2,
+      "scored_cves_v3": 17189,
+      "scored_v4_only": 2320,
+      "unscored_cves": 1971,
+      "mean": 6.66,
+      "median": 6.7,
+      "std_dev": 1.73,
+      "min": 0.0,
       "max": 10.0,
-      "percentile_25": 4.8,
-      "percentile_75": 7.5,
+      "percentile_25": 5.3,
+      "percentile_75": 7.8,
       "severity_counts": {
-        "None": 0,
-        "Low": 54,
-        "Medium": 279,
-        "High": 167,
-        "Critical": 33
+        "None": 2,
+        "Low": 915,
+        "Medium": 8015,
+        "High": 6760,
+        "Critical": 1497
       },
-      "scored_share_percent": 97.8
+      "scored_share_percent": 90.8
     },
     "cna": {
       "top_cnas": {
-        "disclosure@vulncheck.com": 154,
-        "security@android.com": 84,
-        "cna@vuldb.com": 53,
-        "security-advisories@github.com": 50,
-        "security@elastic.co": 29,
-        "security@wordfence.com": 28,
-        "secalert@redhat.com": 26,
-        "f4fb688c-4412-4426-b4b8-421ecf27b14a": 24,
-        "security-alert@hpe.com": 22,
-        "security@joomla.org": 20
+        "disclosure@vulncheck.com": 4354,
+        "416baaa9-dc9f-4396-8d5f-8c081fb06d67": 2214,
+        "audit@patchstack.com": 1617,
+        "cna@vuldb.com": 1413,
+        "secure@microsoft.com": 1344,
+        "security-advisories@github.com": 965,
+        "chrome-cve-admin@google.com": 755,
+        "security@wordfence.com": 602,
+        "security@apache.org": 510,
+        "secalert@redhat.com": 487
       },
-      "total_unique_cnas": 58
+      "total_unique_cnas": 270
     },
     "cwe": {
       "top_cwes": {
-        "CWE-862": 50,
-        "CWE-79": 41,
-        "CWE-863": 29,
-        "CWE-89": 27,
-        "CWE-693": 24,
-        "CWE-22": 23,
-        "CWE-74": 22,
-        "CWE-441": 21,
-        "CWE-770": 20,
-        "CWE-639": 19
+        "CWE-79": 2030,
+        "CWE-862": 1366,
+        "CWE-863": 1083,
+        "CWE-416": 857,
+        "CWE-639": 587,
+        "CWE-22": 584,
+        "CWE-125": 544,
+        "CWE-787": 515,
+        "CWE-122": 494,
+        "CWE-89": 480
       },
-      "total_unique_cwes": 158,
-      "total_assignments": 760,
-      "cves_with_a_cwe": 649,
+      "total_unique_cwes": 438,
+      "total_assignments": 21720,
+      "cves_with_a_cwe": 19170,
       "counts_all_weaknesses": true,
-      "cves_without_a_cwe": 29
+      "records_tagged_no_info": 1,
+      "cves_without_a_cwe": 2310
     },
     "daily": {
-      "days_with_cves": 2,
-      "calendar_days_covered": 2,
-      "avg_cves_per_day": 339.0,
-      "busiest_day": "2026-12-01",
-      "busiest_day_count": 638,
-      "quietest_day": "2026-12-02",
-      "quietest_day_count": 40,
-      "busiest_day_top_source": "disclosure@vulncheck.com",
-      "busiest_day_top_source_count": 142
+      "days_with_cves": 31,
+      "calendar_days_covered": 31,
+      "avg_cves_per_day": 692.9,
+      "busiest_day": "2026-12-08",
+      "busiest_day_count": 2435,
+      "quietest_day": "2026-12-19",
+      "quietest_day_count": 8,
+      "busiest_day_top_source": "secure@microsoft.com",
+      "busiest_day_top_source_count": 1324
     },
     "monthly_trend": {
       "monthly_counts": {
         "2026-01": 4302,
         "2026-02": 4616,
         "2026-03": 6234,
-        "2026-04": 5810,
+        "2026-04": 5809,
         "2026-05": 6936,
-        "2026-06": 7942,
-        "2026-07": 9771,
-        "2026-08": 12255,
-        "2026-09": 14926,
-        "2026-10": 17048,
+        "2026-06": 7941,
+        "2026-07": 9769,
+        "2026-08": 12253,
+        "2026-09": 14920,
+        "2026-10": 17042,
         "2026-11": 17226,
-        "2026-12": 678
+        "2026-12": 21480
       },
-      "avg_monthly": 9733.3,
-      "busiest_month": "2026-11",
-      "busiest_month_count": 17226,
-      "latest_month": "2026-11",
-      "latest_month_count": 17226,
-      "prior_month_count": 17048,
-      "month_over_month_percent": 1.0,
-      "partial_month": "2026-12",
-      "partial_month_count": 678,
-      "partial_month_days_elapsed": 2,
-      "partial_month_daily_rate": 339.0,
-      "prior_month_daily_rate": 574.2,
-      "daily_rate_change_percent": -41.0
+      "avg_monthly": 10710.7,
+      "busiest_month": "2026-12",
+      "busiest_month_count": 21480,
+      "latest_month": "2026-12",
+      "latest_month_count": 21480,
+      "prior_month_count": 17226,
+      "month_over_month_percent": 24.7
     },
     "growth": {
       "period": "Monthly",
-      "months_included": 11,
-      "changes_averaged": 10,
-      "avg_growth_percent": 15.5,
+      "months_included": 12,
+      "changes_averaged": 11,
+      "avg_growth_percent": 16.3,
       "fastest_growth_period": "2026-03",
       "fastest_growth_percent": 35.1,
       "slowest_growth_period": "2026-04",
       "slowest_growth_percent": -6.8
+    },
+    "kev": {
+      "kev_additions": 73,
+      "kev_ransomware": 1,
+      "kev_older_ids": 15,
+      "kev_published": 48,
+      "kev_prior_month": 44,
+      "kev_ytd": 399,
+      "kev_prior_ytd": 245,
+      "kev_total": 1883,
+      "kev_top_vendors": {
+        "Mitel": 8,
+        "Microsoft": 5,
+        "PaperCut": 4,
+        "Acronis": 3,
+        "Apple": 3
+      },
+      "kev_monthly_counts": {
+        "2026-01": 17,
+        "2026-02": 28,
+        "2026-03": 26,
+        "2026-04": 31,
+        "2026-05": 21,
+        "2026-06": 23,
+        "2026-07": 26,
+        "2026-08": 31,
+        "2026-09": 43,
+        "2026-10": 36,
+        "2026-11": 44,
+        "2026-12": 73
+      }
     }
   }
 }

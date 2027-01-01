@@ -1,19 +1,19 @@
-The annual CVE record now falls before most teams finish a roadmap.
+Beating last year's total stopped being news once it happened in summer.
 
-November closed at 17,225 published CVEs, +470.4% against November 2025, which puts 2026 at 107,061 year to date (+151.0% year over year) and 321 CVEs published a day so far this year.
+December closed at 21,480 published CVEs, +291.3% against December 2025, which puts 2026 at 128,528 year to date (+166.9% year over year) and 352 CVEs published a day so far this year.
 
-The five busiest assigners supplied 7,725 of November's CVEs, 44.8%, down from 53.0% in November 2025. Those five added 6,982 of the 14,205 extra CVEs, and 236 of the 253 assigners active in November published more than a year earlier. November 10, Patch Tuesday, carried 2,114 on its own, 1,094 of those from Microsoft.
+The five busiest assigners supplied 10,942 of December's CVEs, 50.9%, down from 61.6% in December 2025. Those five added 8,034 of the 15,990 extra CVEs, and 244 of the 270 assigners active in December published more than a year earlier. December 8, Patch Tuesday, carried 2,435 on its own, 1,324 of those from Microsoft.
 
-Median CVSS v3.x was 7.0 with the 75th percentile at 7.8, across the 13,941 of 17,225 CVEs carrying a v3.x score. Another 1,791 carry only a v4.0 score and 1,493 carry none.
+Median CVSS v3.x was 6.7 with the 75th percentile at 7.8, across the 17,189 of 21,480 CVEs carrying a v3.x score. Another 2,320 carry only a v4.0 score and 1,971 carry none.
 
-Most frequently assigned weaknesses, 17,273 assignments across 15,336 CVEs since a CVE can carry more than one:
-  XSS (CWE-79): 1,626
-  Missing Authorization (CWE-862): 1,064
-  Use After Free (CWE-416): 645
-  Incorrect Authorization (CWE-863): 620
-  Improper Access Control (CWE-284): 523
+Most frequently assigned weaknesses, 21,720 assignments across 19,170 CVEs since a CVE can carry more than one:
+  XSS (CWE-79): 2,030
+  Missing Authorization (CWE-862): 1,366
+  Incorrect Authorization (CWE-863): 1,083
+  Use After Free (CWE-416): 857
+  CWE-639: 587
 
-How far ahead can you plan when the baseline moves every year?
+What breaks first when a record year becomes an average one?
 
 Source: NVD, excluding rejected CVEs
 

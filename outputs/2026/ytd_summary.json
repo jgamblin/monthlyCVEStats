@@ -1,27 +1,27 @@
 {
-  "generated_at": "2026-12-06T19:45:28.053832",
+  "generated_at": "2027-01-01T18:00:35.905924",
   "year": 2026,
   "statistics": {
-    "current_month": 11,
-    "current_ytd_total": 107061,
-    "previous_ytd_total": 42659,
-    "yoy_growth": 64402,
-    "yoy_percent": 150.96931479875292,
-    "current_month_count": 17225,
-    "previous_month_count": 3020,
-    "month_growth": 14205,
-    "month_percent": 470.36423841059604,
-    "avg_cves_per_day": 320.5419161676647,
-    "all_time_total": 415938,
+    "current_month": 12,
+    "current_ytd_total": 128528,
+    "previous_ytd_total": 48149,
+    "yoy_growth": 80379,
+    "yoy_percent": 166.9380464807161,
+    "current_month_count": 21480,
+    "previous_month_count": 5490,
+    "month_growth": 15990,
+    "month_percent": 291.2568306010929,
+    "avg_cves_per_day": 352.1315068493151,
+    "all_time_total": 437403,
     "first_year_on_record": 1988,
     "prior_year_totals": {
       "2021": 20149,
       "2022": 25073,
       "2023": 28816,
-      "2024": 39953,
-      "2025": 48150
+      "2024": 39952,
+      "2025": 48149
     },
-    "previous_year_full_total": 48150,
+    "previous_year_full_total": 48149,
     "passed_previous_year_total": true
   }
 }
